@@ -1,0 +1,155 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.popup {
+  background: white;
+  padding: 25px;
+  width: 340px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease;
+  z-index: 2;
+}
+
+img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 5px;
+  border: 3px solid #ff4d6d;
+}
+
+.photos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #ff4d6d;
+}
+
+button {
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 6px;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #e0e0e0;
+  position: relative;
+}
+
+#response {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="popup">
+  <div class="photos">
+    <img src="her.jpg" alt="Her">
+    <img src="us.jpg" alt="Us">
+  </div>
+
+  <h2>🌹 Happy Rose Day, HER_NAME 🌹</h2>
+
+  <p>
+    Ek digital rose sirf tumhare liye 💖  
+    <br><br>
+    Will you be my Valentine? 😌  
+    <br><br>
+    — YOUR_NAME
+  </p>
+
+  <button class="yes" onclick="yesClick()">Yes 💘</button>
+  <button class="no" onmouseover="moveNo()">No 🙈</button>
+
+  <div id="response"></div>
+</div>
+
+<script>
+function yesClick() {
+  document.getElementById("response").innerHTML =
+    "Yayyy!! 🥰💃<br>Ab yeh gaana hamesha tumhari yaad dilayega 💖";
+
+  document.getElementById("bgMusic").play();
+  launchConfetti();
+}
+
+function moveNo() {
+  const btn = document.querySelector('.no');
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function launchConfetti() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.classList.add('confetti');
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.backgroundColor =
+      ['#ff4d6d','#ffd166','#06d6a0','#118ab2'][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
